@@ -21,6 +21,9 @@ export class Controller {
           (event) => {
             event.preventDefault();
             this.model.prepareFormData(event.target);
+            this.view.main.formView.delForm();
+            this.view.main.notesList.getListNote(this.model.notes);
+            this.view.main.notesList.build();
           },
         );
       }

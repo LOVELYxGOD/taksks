@@ -9,11 +9,11 @@ import { mainParams } from "./params/main-params";
 import { FormView } from "./form-view";
 
 export class MainView {
-  constructor(notesList) {
+  constructor() {
     this.mainElement = null;
     this.addNoteButton = null;
     this.formView = null;
-    this.notesList = new NotesListView(notesList);
+    this.notesList = new NotesListView();
     this.build();
   }
   build() {
@@ -29,12 +29,12 @@ export class MainView {
 }
 
 class NotesListView {
-  constructor(notesList) {
+  constructor() {
     this.notesElement = null;
-    this.notesList = notesList;
-    this.build();
+    this.notesList = null;
   }
   build() {
+    console.log(this.notesList);
     this.notesElement = new Creator(notesElementParams).getElement();
     this.notesList.forEach((element) => {
       const li = new Creator(liParams).getElement();
@@ -47,5 +47,9 @@ class NotesListView {
       this.notesElement.append(li, name);
       console.log(element);
     });
+  }
+  getListNote(notesList) {
+    this.notesList = notesList;
+    console.log(this.notesList);
   }
 }

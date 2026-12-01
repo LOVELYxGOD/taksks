@@ -75,6 +75,10 @@ export class FormView {
     this.formElement.append(formFooter);
   }
 
+  delForm() {
+    this.formElement.remove();
+  }
+
   //     get form() {
   //         return this.formElement;
   //     }
