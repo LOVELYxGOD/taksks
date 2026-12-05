@@ -4,24 +4,35 @@ import {
   liParams,
   nameParams,
   notesElementParams,
+  flagsParams,
+  textParams,
+  containerUppestParams,
+  containerlowerParams,
+  dateParams,
+  editParams,
+  deleteParams,
+  buttonsParams,
 } from "./params/main-params";
+
 import { mainParams } from "./params/main-params";
 import { FormView } from "./form-view";
 
 export class MainView {
-  constructor(notesList) {
+  constructor(notes) {
     this.mainElement = null;
     this.addNoteButton = null;
     this.formView = null;
-    this.notesList = new NotesListView(notesList);
+    this.notesList = new NotesListView(notes);
     this.build();
   }
+
   build() {
-    // this.notesList = new NotesListView()
     this.mainElement = new Creator(mainParams).getElement();
     this.addNoteButton = new Creator(addNoteParams).getElement();
+
     this.mainElement.append(this.addNoteButton, this.notesList.notesElement);
   }
+
   addForm() {
     this.formView = new FormView();
     this.mainElement.append(this.formView.formElement);
@@ -29,23 +40,54 @@ export class MainView {
 }
 
 class NotesListView {
-  constructor(notesList) {
+  constructor(notes) {
     this.notesElement = null;
-    this.notesList = notesList;
+    this.notesList = notes || [];
     this.build();
   }
+
   build() {
     this.notesElement = new Creator(notesElementParams).getElement();
+
     this.notesList.forEach((element) => {
       const li = new Creator(liParams).getElement();
 
+      const containerUppest = new Creator(containerUppestParams).getElement();
+
+      const containerlower = new Creator(containerlowerParams).getElement();
+
+      nameParams.text = element.title;
       const name = new Creator(nameParams).getElement();
-      // const flags = new Creator(flagsParams).getElement();
-      // const text = new Creator().getElement();
-      // const containerUppest = new Creator().getElement();
-      // const containerlower = new Creator().getElement();
-      this.notesElement.append(li, name);
-      console.log(element);
+
+      textParams.text = element.text;
+      const text = new Creator(textParams).getElement();
+
+      dateParams.text = element.date;
+      const date = new Creator(dateParams).getElement();
+
+      const buttons = new Creator(buttonsParams).getElement();
+
+      const edit = new Creator(editParams).getElement();
+      const del = new Creator(deleteParams).getElement();
+
+      containerUppest.append(name);
+
+      if (element.checkbox) {
+        const flags = new Creator(flagsParams).getElement();
+        containerUppest.append(flags);
+      }
+
+      buttons.append(edit, del);
+
+      containerlower.append(date, buttons);
+
+      li.append(containerUppest, text, containerlower);
+
+      this.notesElement.append(li);
     });
+  }
+
+  getListNote(notesList) {
+    this.notesList = notesList;
   }
 }
