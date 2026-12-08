@@ -41,15 +41,14 @@ export class MainView {
 
 class NotesListView {
   constructor(notes) {
-    this.notesElement = null;
+    this.notesElement = new Creator(notesElementParams).getElement();
     this.notesList = notes || [];
     this.build();
   }
 
   build() {
     console.log(this.notesList);
-    this.notesElement = new Creator(notesElementParams).getElement();
-
+    this.notesElement.innerHTML = "";
     this.notesList.forEach((element) => {
       const li = new Creator(liParams).getElement();
 
@@ -90,5 +89,6 @@ class NotesListView {
 
   getListNote(notesList) {
     this.notesList = notesList;
+    console.log(this.notesList);
   }
 }

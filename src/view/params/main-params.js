@@ -64,7 +64,7 @@ export const textParams = {
 
 export const containerUppestParams = {
   tagName: "div",
-  classList: ["flex", ""],
+  classList: ["flex"],
 };
 
 export const containerlowerParams = {

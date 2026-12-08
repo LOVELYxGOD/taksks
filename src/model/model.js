@@ -65,7 +65,7 @@ export class Model {
   }
 
   setData(data) {
-    this.setLocalStorage("notes", JSON.stringify(data)); // эта строка не моя
+    this.setLocalStorage("notes", JSON.stringify(data));
   }
   getData() {
     return JSON.parse(this.getLocalStorage("notes"));
