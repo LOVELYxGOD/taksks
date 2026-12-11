@@ -14,19 +14,23 @@ export class Controller {
       this.view.switchDarkMode();
     });
     this.view.main.mainElement.addEventListener("click", (event) => {
-      if (event.target.closest("#addNoteButton")) {
-        this.view.main.addForm();
-        this.view.main.formView.formElement.addEventListener(
-          "submit",
-          (event) => {
-            event.preventDefault();
-            this.model.prepareFormData(event.target);
-            this.view.main.formView.delForm();
+      const isElement = event.target;
+      if (isElement) {
+        if (event.target.closest("#addNoteButton")) {
+          this.view.main.addForm();
+          this.view.main.formView.formElement.addEventListener(
+            "submit",
+            (event) => {
+              event.preventDefault();
+              this.model.prepareFormData(event.target);
+              this.view.main.formView.delForm();
 
-            this.view.main.notesList.getListNote(this.model.notes);
-            this.view.main.notesList.addCurrentNote();
-          },
-        );
+              this.view.main.notesList.getListNote(this.model.notes);
+              this.view.main.notesList.addCurrentNote();
+            },
+          );
+        }
+        // if (event){}
       }
     });
   }

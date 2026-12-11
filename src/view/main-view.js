@@ -86,6 +86,7 @@ class NotesListView {
     const li = this.createNoteElement(currentNote);
     this.notesElement.append(li);
   }
+  // ЗАДАВАТЬ ЗНАЧЕНИЕ ДАТА ИНДЕКСУ
   build() {
     console.log(this.notesList);
     // this.notesElement.innerHTML = "";

@@ -35,6 +35,9 @@ export const notesElementParams = {
 
 export const liParams = {
   tagName: "li",
+  atr: {
+    "data-index": "",
+  },
   classList: [
     "bg-gray-100",
     "p-2",
@@ -86,6 +89,9 @@ export const editParams = {
 export const deleteParams = {
   tagName: "button",
   text: "delete",
+  atr: {
+    "data-delete": "",
+  },
   classList: ["text-red-500"],
 };
 
