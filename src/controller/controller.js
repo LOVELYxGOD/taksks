@@ -24,7 +24,7 @@ export class Controller {
             this.view.main.formView.delForm();
 
             this.view.main.notesList.getListNote(this.model.notes);
-            this.view.main.notesList.build();
+            this.view.main.notesList.addCurrentNote();
           },
         );
       }

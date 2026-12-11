@@ -45,44 +45,52 @@ class NotesListView {
     this.notesList = notes || [];
     this.build();
   }
+  createNoteElement(element) {
+    const li = new Creator(liParams).getElement();
 
+    const containerUppest = new Creator(containerUppestParams).getElement();
+
+    const containerlower = new Creator(containerlowerParams).getElement();
+
+    nameParams.text = element.title;
+    const name = new Creator(nameParams).getElement();
+
+    textParams.text = element.text;
+    const text = new Creator(textParams).getElement();
+
+    dateParams.text = element.date;
+    const date = new Creator(dateParams).getElement();
+
+    const buttons = new Creator(buttonsParams).getElement();
+
+    const edit = new Creator(editParams).getElement();
+    const del = new Creator(deleteParams).getElement();
+
+    containerUppest.append(name);
+
+    if (element.checkbox) {
+      const flags = new Creator(flagsParams).getElement();
+      containerUppest.append(flags);
+    }
+
+    buttons.append(edit, del);
+
+    containerlower.append(date, buttons);
+
+    li.append(containerUppest, text, containerlower);
+    return li;
+  }
+
+  addCurrentNote() {
+    const currentNote = this.notesList.at(-1);
+    const li = this.createNoteElement(currentNote);
+    this.notesElement.append(li);
+  }
   build() {
     console.log(this.notesList);
-    this.notesElement.innerHTML = "";
+    // this.notesElement.innerHTML = "";
     this.notesList.forEach((element) => {
-      const li = new Creator(liParams).getElement();
-
-      const containerUppest = new Creator(containerUppestParams).getElement();
-
-      const containerlower = new Creator(containerlowerParams).getElement();
-
-      nameParams.text = element.title;
-      const name = new Creator(nameParams).getElement();
-
-      textParams.text = element.text;
-      const text = new Creator(textParams).getElement();
-
-      dateParams.text = element.date;
-      const date = new Creator(dateParams).getElement();
-
-      const buttons = new Creator(buttonsParams).getElement();
-
-      const edit = new Creator(editParams).getElement();
-      const del = new Creator(deleteParams).getElement();
-
-      containerUppest.append(name);
-
-      if (element.checkbox) {
-        const flags = new Creator(flagsParams).getElement();
-        containerUppest.append(flags);
-      }
-
-      buttons.append(edit, del);
-
-      containerlower.append(date, buttons);
-
-      li.append(containerUppest, text, containerlower);
-
+      const li = this.createNoteElement(element);
       this.notesElement.append(li);
     });
   }
