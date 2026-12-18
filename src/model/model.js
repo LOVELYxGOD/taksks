@@ -70,4 +70,13 @@ export class Model {
   getData() {
     return JSON.parse(this.getLocalStorage("notes"));
   }
+  filterNotes(value) {
+    console.log(value);
+    const result = this.notes.filter((note) => {
+      if (note.title.includes(value) || note.text.includes(value)) {
+        console.log(note);
+      }
+    });
+    console.log(result);
+  }
 }

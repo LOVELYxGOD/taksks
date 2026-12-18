@@ -28,7 +28,7 @@ export class HeaderView {
 
     logoElement.append(logoImg, logoTitle);
 
-    const searchInput = new Creator(searchInputParams).getElement();
+    this.searchInput = new Creator(searchInputParams).getElement();
 
     this.nightButton = new Creator(nightButtonParams).getElement();
 
@@ -47,6 +47,6 @@ export class HeaderView {
 
     this.nightButton.append(lightImg, darkImg);
 
-    this.headerElement.append(logoElement, searchInput, this.nightButton);
+    this.headerElement.append(logoElement, this.searchInput, this.nightButton);
   }
 }
