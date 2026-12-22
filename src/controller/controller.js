@@ -30,7 +30,12 @@ export class Controller {
             },
           );
         }
-        // if (event){}
+        if (event.target.closest("[data-delete]")) {
+          const noteElement = event.target.closest("[data-index]");
+          const index = noteElement.getAttribute("data-index");
+          this.model.deleteNote(index);
+          this.view.main.notesList.build();
+        }
       }
     });
   }

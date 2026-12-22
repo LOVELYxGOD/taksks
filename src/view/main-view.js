@@ -45,8 +45,12 @@ class NotesListView {
     this.notesList = notes || [];
     this.build();
   }
-  createNoteElement(element) {
+  createNoteElement(element, index) {
+    liParams.atr["data-index"] = index;
+    console.log(liParams);
+
     const li = new Creator(liParams).getElement();
+    console.log(index);
 
     const containerUppest = new Creator(containerUppestParams).getElement();
 
@@ -83,17 +87,22 @@ class NotesListView {
 
   addCurrentNote() {
     const currentNote = this.notesList.at(-1);
-    const li = this.createNoteElement(currentNote);
+    const li = this.createNoteElement(currentNote, this.notesList.length - 1);
     this.notesElement.append(li);
   }
   // ЗАДАВАТЬ ЗНАЧЕНИЕ ДАТА ИНДЕКСУ
   build() {
     console.log(this.notesList);
+    console.log(this.notesList.length);
+    this.clearNotes();
     // this.notesElement.innerHTML = "";
-    this.notesList.forEach((element) => {
-      const li = this.createNoteElement(element);
+    this.notesList.forEach((element, index) => {
+      const li = this.createNoteElement(element, index);
       this.notesElement.append(li);
     });
+  }
+  clearNotes() {
+    this.notesList.innerHTML = "";
   }
 
   getListNote(notesList) {

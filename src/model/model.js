@@ -70,4 +70,10 @@ export class Model {
   getData() {
     return JSON.parse(this.getLocalStorage("notes"));
   }
+  deleteNote(index) {
+    console.log(this.notes);
+    this.notes.splice(index, 1);
+    console.log(this.notes);
+    this.setData(this.notes);
+  }
 }
