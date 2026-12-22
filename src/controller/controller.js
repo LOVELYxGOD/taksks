@@ -38,7 +38,12 @@ export class Controller {
         }
       }
     });
+    this.view.header.searchInput.addEventListener("input", (event) => {
+      const inputValue = event.target.value;
+      this.model.filterNotes(inputValue);
+    });
   }
+
   setStartPosition() {
     if (!this.model.isNightMode) {
       this.view.setLightMode();

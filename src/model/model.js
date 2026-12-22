@@ -76,4 +76,13 @@ export class Model {
     console.log(this.notes);
     this.setData(this.notes);
   }
+  filterNotes(value) {
+    console.log(value);
+    const result = this.notes.filter((note) => {
+      if (note.title.includes(value) || note.text.includes(value)) {
+        console.log(note);
+      }
+    });
+    console.log(result);
+  }
 }
