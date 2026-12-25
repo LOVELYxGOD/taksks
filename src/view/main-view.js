@@ -102,7 +102,7 @@ class NotesListView {
     });
   }
   clearNotes() {
-    this.notesList.innerHTML = "";
+    this.notesElement.innerHTML = "";
   }
 
   getListNote(notesList) {

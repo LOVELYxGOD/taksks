@@ -34,6 +34,7 @@ export class Controller {
           const noteElement = event.target.closest("[data-index]");
           const index = noteElement.getAttribute("data-index");
           this.model.deleteNote(index);
+          this.view.main.notesList.getListNote(this.model.notes);
           this.view.main.notesList.build();
         }
       }
