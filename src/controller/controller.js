@@ -41,7 +41,8 @@ export class Controller {
     });
     this.view.header.searchInput.addEventListener("input", (event) => {
       const inputValue = event.target.value;
-      this.model.filterNotes(inputValue);
+      const curentNotes = this.model.filterNotes(inputValue);
+      this.view.main.notesList.build(curentNotes);
     });
   }
 

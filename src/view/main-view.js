@@ -90,13 +90,11 @@ class NotesListView {
     const li = this.createNoteElement(currentNote, this.notesList.length - 1);
     this.notesElement.append(li);
   }
-  // ЗАДАВАТЬ ЗНАЧЕНИЕ ДАТА ИНДЕКСУ
-  build() {
-    console.log(this.notesList);
-    console.log(this.notesList.length);
+
+  build(dataList = this.notesList) {
     this.clearNotes();
     // this.notesElement.innerHTML = "";
-    this.notesList.forEach((element, index) => {
+    dataList.forEach((element, index) => {
       const li = this.createNoteElement(element, index);
       this.notesElement.append(li);
     });

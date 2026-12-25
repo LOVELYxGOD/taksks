@@ -81,8 +81,10 @@ export class Model {
     const result = this.notes.filter((note) => {
       if (note.title.includes(value) || note.text.includes(value)) {
         console.log(note);
+        return note;
       }
     });
     console.log(result);
+    return result;
   }
 }
